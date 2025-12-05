@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendário de Storytelling Científico - Autopercepção de Produtividade</title>
+    <meta name="description" content="Calendário estratégico de 12 semanas para transformar pesquisa acadêmica sobre produtividade em narrativa científica envolvente">
+    <meta property="og:title" content="Calendário de Storytelling Científico">
+    <meta property="og:description" content="Transforme sua pesquisa em conteúdo que engaja - 19 peças estratégicas em 5 fases narrativas">
+    <meta property="og:type" content="website">
+    
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+        const { Calendar, ChevronDown, ChevronUp, FileText, Video, Mic, BookOpen, Users } = lucide;
+
+        const ContentCalendar = () => {
+          const [expandedWeek, setExpandedWeek] = useState(null);
+          const [selectedPhase, setSelectedPhase] = useState('all');
+
+          const narrativePhases = [
+            { id: 'motivacao', name: 'Motivação', color: 'bg-red-100 text-red-800', icon: '🎯' },
+            { id: 'tensao', name: 'Tensão', color: 'bg-orange-100 text-orange-800', icon: '⚡' },
+            { id: 'descoberta', name: 'Descoberta', color: 'bg-blue-100 text-blue-800', icon: '🔬' },
+            { id: 'significado', name: 'Significado', color: 'bg-green-100 text-green-800', icon: '💡' },
+            { id: 'direcao', name: 'Direção', color: 'bg-purple-100 text-purple-800', icon: '🚀' }
+          ];
+
+          const contentTypes = {
+            article: { icon: FileText, label: 'Artigo', color: 'text-blue-600' },
+            video: { icon: Video, label: 'Vídeo', color: 'text-red-600' },
+            infographic: { icon: FileText, label: 'Infográfico', color: 'text-green-600' },
+            podcast: { icon: Mic, label: 'Podcast', color: 'text-purple-600' },
+            study: { icon: BookOpen, label: 'Estudo de Caso', color: 'text-orange-600' },
+            webinar: { icon: Users, label: 'Webinar', color: 'text-indigo-600' }
+          };
+
+          const calendar = [
+            {
+              week: 'Semana 1-2',
+              phase: 'motivacao',
+              theme: 'A Crise Invisível da Produtividade',
+              hook: 'Por que gestores perdem milhões sem saber?',
+              contents: [
+                {
+                  type: 'article',
+                  title: 'O Custo Oculto do Presenteísmo: Quando Estar Presente Não É Suficiente',
+                  platform: 'LinkedIn + Medium',
+                  description: 'Narrativa sobre como trabalhadores "fantasmas" custam mais que ausências reais. Use dados: presenteísmo pode custar 3x mais que absenteísmo.',
+                  keyMessage: 'Introduza o problema: "Seu funcionário está na mesa, mas sua mente não está. E isso está custando sua empresa."',
+                  cta: 'Baixe nosso guia sobre sinais de presenteísmo'
+                },
+                {
+                  type: 'infographic',
+                  title: 'Da Fábrica ao Home Office: A Evolução da Produtividade',
+                  platform: 'Instagram + Twitter',
+                  description: 'Timeline visual mostrando a transição da economia industrial (produção tangível) para economia do conhecimento (output intangível).',
+                  keyMessage: 'Como medimos o que não podemos contar?',
+                  cta: 'Compartilhe sua maior dificuldade em medir produtividade'
+                },
+                {
+                  type: 'video',
+                  title: '60 Segundos: O Paradoxo do Trabalhador Moderno',
+                  platform: 'TikTok + Instagram Reels',
+                  description: 'Vídeo curto mostrando pessoa "trabalhando" 8h mas produzindo pouco vs. pessoa focada 4h produzindo muito.',
+                  keyMessage: 'Tempo ≠ Produtividade. Então, o que realmente importa?',
+                  cta: 'Assista a série completa'
+                }
+              ]
+            },
+            {
+              week: 'Semana 3-4',
+              phase: 'tensao',
+              theme: 'A Lacuna que Ninguém Conseguiu Resolver',
+              hook: 'Se não podemos medir, podemos confiar na autopercepção?',
+              contents: [
+                {
+                  type: 'article',
+                  title: 'O Dilema de Dunning-Kruger no Escritório: Quando Achamos que Somos Mais Produtivos',
+                  platform: 'Blog corporativo + LinkedIn',
+                  description: 'Explore a correlação r=0.30 entre autopercepção e produtividade real. Use exemplos de desenvolvedores que acham estar produzindo muito (linhas de código) mas entregam pouco valor.',
+                  keyMessage: 'A pergunta que define tudo: "Os trabalhadores realmente sabem o quão produtivos são?"',
+                  cta: 'Teste sua própria autopercepção [quiz interativo]'
+                },
+                {
+                  type: 'podcast',
+                  title: 'Episódio #12: A Busca pelo Santo Graal da Produtividade',
+                  platform: 'Spotify + Apple Podcasts',
+                  description: 'Entrevista com pesquisador sobre por que precisamos de métricas melhores. Discuta os 5 instrumentos (WPAI, HPQ, WLQ, EWPS, SPS-6) sem nomear acrônimos - use histórias.',
+                  keyMessage: 'Não existe uma métrica perfeita, mas algumas são melhores que outras.',
+                  cta: 'Acesse nosso comparativo de ferramentas'
+                },
+                {
+                  type: 'infographic',
+                  title: 'Batalha dos Vieses: Como Nossa Mente nos Engana sobre Produtividade',
+                  platform: 'Pinterest + Instagram',
+                  description: 'Ilustre 4 vieses cognitivos: Dunning-Kruger, desejabilidade social, viés de memória, ancoragem. Use personagens e situações cotidianas.',
+                  keyMessage: 'Nosso cérebro é um péssimo juiz da própria performance.',
+                  cta: 'Aprenda a contornar seus vieses'
+                }
+              ]
+            },
+            {
+              week: 'Semana 5-7',
+              phase: 'descoberta',
+              theme: 'A Ciência por Trás da Autopercepção',
+              hook: 'Descobrimos que autopercepção não é sobre quanto você faz, mas como você se sente fazendo',
+              contents: [
+                {
+                  type: 'study',
+                  title: 'Case Study: Como a Empresa X Reduziu Absenteísmo em 40% Medindo o Invisível',
+                  platform: 'Site + Email Marketing',
+                  description: 'História real (ou baseada em dados) de empresa que implementou WPAI e descobriu que doenças crônicas não diagnosticadas causavam mais perda que gripes.',
+                  keyMessage: 'Resultado-chave: Tratar a saúde mental e física aumentou produtividade percebida E real.',
+                  cta: 'Solicite demo da metodologia'
+                },
+                {
+                  type: 'video',
+                  title: 'Série "Desvendando a Produtividade" - Ep. 1: A Teoria da Autopercepção',
+                  platform: 'YouTube',
+                  description: 'Explique a teoria de Daryl Bem com animações. Use analogia: "Você não tem um velocímetro interno de produtividade. Você infere olhando para suas ações".',
+                  keyMessage: 'Comportamento → Inferência → Autopercepção (não o contrário!)',
+                  cta: 'Ep. 2: Autoeficácia e o Ciclo da Produtividade'
+                },
+                {
+                  type: 'article',
+                  title: 'HPQ vs WPAI vs WLQ: Qual Ferramenta para Cada Missão?',
+                  platform: 'LinkedIn + Blog',
+                  description: 'Comparativo sem jargão técnico. Use metáfora de ferramentas: "HPQ é a calculadora financeira. WPAI é o termômetro clínico. WLQ é o raio-X funcional".',
+                  keyMessage: 'Escolher a ferramenta errada é como usar martelo para apertar parafuso.',
+                  cta: 'Baixe nosso fluxograma de decisão'
+                },
+                {
+                  type: 'infographic',
+                  title: 'Modelo JDC: A Fórmula Secreta para Alta Produtividade',
+                  platform: 'Instagram + Twitter',
+                  description: 'Visualize a matriz de Karasek: Alta Demanda + Alto Controle = Trabalho Ativo (produtivo). Alta Demanda + Baixo Controle = Tensão (improdutivo).',
+                  keyMessage: 'Autonomia é o amortecedor que transforma pressão em desafio.',
+                  cta: 'Calcule seu nível de Job Strain'
+                }
+              ]
+            },
+            {
+              week: 'Semana 8-10',
+              phase: 'significado',
+              theme: 'O Que Isso Muda Para o Mundo Real',
+              hook: 'Felicidade produz produtividade ou é o contrário?',
+              contents: [
+                {
+                  type: 'webinar',
+                  title: 'Ao Vivo: A Tese do Trabalhador Feliz-Produtivo Funciona?',
+                  platform: 'Zoom + LinkedIn Live',
+                  description: 'Painel com RH, psicólogo organizacional e CEO. Debata dados: correlação r=0.30 entre felicidade e desempenho. É suficiente?',
+                  keyMessage: 'Felicidade é necessária, mas não suficiente. O contexto importa mais.',
+                  cta: 'Receba gravação + slides'
+                },
+                {
+                  type: 'article',
+                  title: 'WFH, ABW e o Futuro do Trabalho: O Que Aprendemos com a Pandemia',
+                  platform: 'Forbes + Medium',
+                  description: 'Sintetize achados sobre teletrabalho. Destaque: eliminar commute reinveste energia (teoria COR). Mas sucesso depende de espaço adequado e autonomia.',
+                  keyMessage: 'Não é onde você trabalha. É se você tem recursos para trabalhar bem.',
+                  cta: 'Checklist: Seu ambiente de trabalho está otimizado?'
+                },
+                {
+                  type: 'video',
+                  title: 'Série "Desvendando a Produtividade" - Ep. 3: O Custo Real da Doença Não Tratada',
+                  platform: 'YouTube',
+                  description: 'Use dados de doenças inflamatórias e depressão. Mostre como WPAI/EWPS quantificam esse custo e justificam tratamento.',
+                  keyMessage: 'Investir em saúde não é caridade. É estratégia financeira.',
+                  cta: 'Calcule ROI de saúde ocupacional'
+                },
+                {
+                  type: 'infographic',
+                  title: 'Mapa da Produtividade: Fatores que Você Pode Controlar',
+                  platform: 'Pinterest + LinkedIn',
+                  description: 'Diagrama de Venn: Saúde (física/mental) + Ambiente (físico/psicossocial) + Autonomia = Produtividade percebida alta.',
+                  keyMessage: 'Você tem mais controle do que imagina.',
+                  cta: 'Faça seu diagnóstico personalizado'
+                }
+              ]
+            },
+            {
+              week: 'Semana 11-12',
+              phase: 'direcao',
+              theme: 'Onde Isso Nos Leva? O Futuro da Pesquisa',
+              hook: 'As perguntas que destravamos para a próxima década',
+              contents: [
+                {
+                  type: 'article',
+                  title: '3 Perguntas que Vão Definir a Produtividade da Década de 2030',
+                  platform: 'LinkedIn + Harvard Business Review (pitch)',
+                  description: 'Liste perguntas de pesquisa: 1) Como IA afeta autopercepção? 2) Métricas biométricas podem substituir autorrelato? 3) Como calibrar ferramentas para trabalho híbrido?',
+                  keyMessage: 'Nosso estudo é o ponto de partida, não a chegada.',
+                  cta: 'Colabore com nossa pesquisa futura'
+                },
+                {
+                  type: 'webinar',
+                  title: 'Masterclass: Implementando Métricas de Produtividade na Sua Organização',
+                  platform: 'Zoom + YouTube',
+                  description: 'Workshop prático. Ensine como escolher instrumento (WPAI vs HPQ), implementar sem resistência, interpretar dados e agir.',
+                  keyMessage: 'Transforme dados em decisões. Transforme decisões em resultados.',
+                  cta: 'Certificado de participação + toolkit'
+                },
+                {
+                  type: 'study',
+                  title: 'White Paper: Roadmap para Pesquisa em Produtividade 2025-2035',
+                  platform: 'Site institucional + Academia.edu',
+                  description: 'Documento técnico mas acessível. Inclua gaps identificados, metodologias emergentes (wearables, AI), implicações éticas.',
+                  keyMessage: 'Seja citado como a base do que vem depois.',
+                  cta: 'Baixe versão completa [PDF]'
+                },
+                {
+                  type: 'video',
+                  title: 'Série Final: E Agora? O Manifesto da Produtividade Humana',
+                  platform: 'YouTube + TED Talk (pitch)',
+                  description: 'Vídeo inspiracional de 10min. Retome todos os pontos: o problema (motivação), a lacuna (tensão), os achados (descoberta), o impacto (significado) e o futuro (direção).',
+                  keyMessage: 'A produtividade não é sobre fazer mais. É sobre valorizar o humano que faz.',
+                  cta: 'Assine para não perder novos estudos'
+                }
+              ]
+            }
+          ];
+
+          const filteredCalendar = selectedPhase === 'all' 
+            ? calendar 
+            : calendar.filter(week => week.phase === selectedPhase);
+
+          const toggleWeek = (week) => {
+            setExpandedWeek(expandedWeek === week ? null : week);
+          };
+
+          return (
+            <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 p-6">
+              <div className="max-w-7xl mx-auto">
+                <div className="bg-white rounded-2xl shadow-xl p-8 mb-8">
+                  <div className="flex items-center gap-4 mb-4">
+                    <Calendar className="w-12 h-12 text-blue-600" />
+                    <div>
+                      <h1 className="text-4xl font-bold text-gray-900">
+                        Calendário de Storytelling Científico
+                      </h1>
+                      <p className="text-gray-600 mt-2">
+                        Transformando pesquisa acadêmica em narrativa envolvente • 12 semanas • 5 fases
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="mt-6 p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg">
+                    <h3 className="font-semibold text-gray-800 mb-3">Arco Narrativo Científico</h3>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        onClick={() => setSelectedPhase('all')}
+                        className={`px-4 py-2 rounded-full font-medium transition-all ${
+                          selectedPhase === 'all'
+                            ? 'bg-gray-800 text-white shadow-lg'
+                            : 'bg-white text-gray-600 hover:bg-gray-100'
+                        }`}
+                      >
+                        Todas as Fases
+                      </button>
+                      {narrativePhases.map(phase => (
+                        <button
+                          key={phase.id}
+                          onClick={() => setSelectedPhase(phase.id)}
+                          className={`px-4 py-2 rounded-full font-medium transition-all ${
+                            selectedPhase === phase.id
+                              ? `${phase.color} shadow-lg scale-105`
+                              : `${phase.color} opacity-70 hover:opacity-100`
+                          }`}
+                        >
+                          {phase.icon} {phase.name}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-6">
+                  {filteredCalendar.map((week, idx) => {
+                    const phase = narrativePhases.find(p => p.id === week.phase);
+                    const isExpanded = expandedWeek === week.week;
+
+                    return (
+                      <div key={idx} className="bg-white rounded-xl shadow-lg overflow-hidden border-l-4 border-blue-500">
+                        <button
+                          onClick={() => toggleWeek(week.week)}
+                          className="w-full p-6 flex items-center justify-between hover:bg-gray-50 transition-colors"
+                        >
+                          <div className="flex items-center gap-4">
+                            <div className={`px-4 py-2 rounded-full ${phase.color} font-bold text-sm`}>
+                              {phase.icon} {phase.name}
+                            </div>
+                            <div className="text-left">
+                              <h3 className="text-xl font-bold text-gray-900">{week.week}</h3>
+                              <p className="text-2xl font-extrabold text-blue-600 mt-1">{week.theme}</p>
+                              <p className="text-gray-600 italic mt-1">💬 "{week.hook}"</p>
+                            </div>
+                          </div>
+                          {isExpanded ? <ChevronUp className="w-6 h-6" /> : <ChevronDown className="w-6 h-6" />}
+                        </button>
+
+                        {isExpanded && (
+                          <div className="p-6 bg-gray-50 border-t">
+                            <div className="grid gap-4">
+                              {week.contents.map((content, contentIdx) => {
+                                const ContentIcon = contentTypes[content.type].icon;
+                                return (
+                                  <div key={contentIdx} className="bg-white p-5 rounded-lg shadow-sm border border-gray-200">
+                                    <div className="flex items-start gap-4">
+                                      <div className={`p-3 rounded-lg bg-gray-50 ${contentTypes[content.type].color}`}>
+                                        <ContentIcon className="w-6 h-6" />
+                                      </div>
+                                      <div className="flex-1">
+                                        <div className="flex items-center gap-2 mb-2">
+                                          <span className="px-2 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded">
+                                            {contentTypes[content.type].label}
+                                          </span>
+                                          <span className="text-xs text-gray-500">{content.platform}</span>
+                                        </div>
+                                        <h4 className="font-bold text-lg text-gray-900 mb-2">{content.title}</h4>
+                                        <p className="text-gray-700 text-sm mb-3">{content.description}</p>
+                                        <div className="bg-yellow-50 border-l-4 border-yellow-400 p-3 mb-3">
+                                          <p className="text-sm font-medium text-yellow-900">
+                                            🎯 Mensagem-chave: {content.keyMessage}
+                                          </p>
+                                        </div>
+                                        <div className="flex items-center gap-2">
+                                          <span className="text-xs font-semibold text-purple-700">📢 CTA:</span>
+                                          <span className="text-xs text-purple-600 italic">{content.cta}</span>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="mt-8 bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-xl p-6">
+                  <h3 className="text-xl font-bold mb-3">💡 Dicas Estratégicas</h3>
+                  <ul className="space-y-2 text-sm">
+                    <li>✅ <strong>Consistência:</strong> Poste 3-5x por semana, variando formatos</li>
+                    <li>✅ <strong>Reaproveitamento:</strong> Um artigo vira 5 posts, 3 stories, 1 carrossel</li>
+                    <li>✅ <strong>Engajamento:</strong> Responda comentários em até 2h. Faça perguntas abertas</li>
+                    <li>✅ <strong>Métricas:</strong> Acompanhe CTR (>2%), engagement rate (>3%), shares (qualidade > volume)</li>
+                    <li>✅ <strong>SEO:</strong> Use palavras-chave: "produtividade", "autopercepção", "presenteísmo", "saúde ocupacional"</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          );
+        };
+
+        lucide.createIcons();
+        ReactDOM.render(<ContentCalendar />, document.getElementById('root'));
+    </script>
+</body>
+</html>
